@@ -1,0 +1,40 @@
+{
+  "provenance": "User-supplied controller-kit-report.json, 28 November 2026",
+  "reportSHA256": "63308eaaec2ab96043c044a43029bd579a5fcd79db0ea78912b69fc6a9cb5734",
+  "firmwareReported": "jam01NT_RFSBTWDI32himgA_C212",
+  "characteristic": "0000fff1-0000-1000-8000-00805f9b34fb",
+  "packets": [
+    {
+      "hex": "43 4b 54 45 53 54 3a 4f 4e 45 0d",
+      "expectedValue": "CKTEST:ONE"
+    },
+    {
+      "hex": "43 4b 54 45 53 54 3a 54 57 4f 0d",
+      "expectedValue": "CKTEST:TWO"
+    },
+    {
+      "hex": "43 4b 54 45 53 54 3a 4f 4e 45 0d",
+      "expectedValue": "CKTEST:ONE"
+    },
+    {
+      "hex": "43 4b 54 45 53 54 3a 4f 4e 45 0d",
+      "expectedValue": "CKTEST:ONE"
+    },
+    {
+      "hex": "43 4b 54 45 53 54 3a 4f 4e 45 0d",
+      "expectedValue": "CKTEST:ONE"
+    },
+    {
+      "hex": "43 4b 54 45 53 54 3a 4f 4e 45 0d",
+      "expectedValue": "CKTEST:ONE"
+    },
+    {
+      "hex": "43 4b 54 45 53 54 3a 4f 4e 45 0d",
+      "expectedValue": "CKTEST:ONE"
+    },
+    {
+      "hex": "43 4b 54 45 53 54 3a 41 42 43 44 45 46 47 48 49 4a 4b 4c 4d 4e 4f 50 51 52 53 54 55 56 57 58 59 5a 30 31 32 33 34 35 36 37 38 39 0d",
+      "expectedValue": "CKTEST:ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
+    }
+  ]
+}

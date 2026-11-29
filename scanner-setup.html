@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NETUM scanner setup</title>
+    <link rel="icon" href="data:," />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        max-width: 900px;
+        margin: auto;
+        padding: 24px;
+        background: #10151e;
+        color: #e5edf7;
+        font: 16px system-ui;
+      }
+      section {
+        background: #192231;
+        border: 1px solid #344257;
+        border-radius: 12px;
+        padding: 22px;
+        margin: 18px 0;
+      }
+      p {
+        line-height: 1.5;
+        color: #b4c2d4;
+      }
+      a {
+        color: #9ed6ff;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        background: #253c55;
+        border: 1px solid #52637a;
+        padding: 12px;
+        border-radius: 7px;
+        cursor: pointer;
+        margin: 5px;
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+      .warning {
+        color: #f3ca86;
+      }
+      #barcode-box {
+        background: #fff;
+        padding: 40px;
+        margin: 20px 0;
+        text-align: center;
+        color: #111;
+        overflow: auto;
+      }
+      #barcode-box p {
+        color: #222;
+      }
+      #barcode {
+        display: block;
+        margin: auto;
+        max-width: 100%;
+        width: auto;
+        height: auto;
+        image-rendering: pixelated;
+      }
+      #source {
+        font-size: 14px;
+      }
+      progress {
+        width: 100%;
+      }
+      :focus-visible {
+        outline: 3px solid #9de6bc;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (max-width: 480px) {
+        body {
+          padding: 14px;
+        }
+        section {
+          padding: 14px;
+        }
+        #barcode-box {
+          padding: 28px 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h1>NETUM scanner setup</h1>
+    <p>NT-1228BL · Project-generated setup barcodes · command values referenced from NETUM’s manual</p>
+    <a href="./index.html" id="back">Return to diagnostics</a>
+    <section>
+      <h2>Before you start</h2>
+      <p>
+        Check the scanner’s model label. These codes are for NT-1228BL, not
+        NT-1228BC. Disconnect it in diagnostics before changing modes. After
+        charging, unplug the data cable for wireless testing: the manual gives
+        wired connection priority.
+      </p>
+      <p>
+        We’ll show one code at a time. Scan it with the scanner, then advance
+        manually. The page cannot confirm that the scanner accepted a setting.
+      </p>
+      <p>
+        <a
+          href="https://cdn.shopify.com/s/files/1/2144/8019/files/NT-1228BL_Full_Manual_V2.27.pdf?v=1644137515"
+          target="_blank"
+          rel="noopener"
+          >Official NT-1228BL manual</a
+        >
+        ·
+        <a
+          href="https://www.netum.net/pages/barcode-scanner-quick-start-guide"
+          target="_blank"
+          rel="noopener"
+          >NETUM’s manual directory</a
+        >
+      </p>
+      <p class="warning">
+        Codes verified against the manual and decoded in software. Acceptance on
+        your scanner and BLE compatibility still need hardware testing.
+      </p>
+      <details id="scan-modes">
+        <summary>Scanning modes: trigger / auto-sense / continuous</summary>
+        <p>
+          These project-generated barcodes configure engine behavior. They do not
+          establish a remote query for the current mode.
+        </p>
+        <button id="mode-trigger">Manual trigger</button
+        ><button id="mode-auto">Auto-sense</button
+        ><button id="mode-continuous">Continuous</button>
+      </details>
+      <button id="wired">Set up USB virtual COM</button
+      ><button id="normal">Set up Bluetooth BLE</button>
+      <details>
+        <summary>Optional: restore factory settings first</summary>
+        <p class="warning">
+          Reset replaces customized settings and may interrupt the connection.
+          Use it for recovery, rather than routine connection. Complete all four
+          reset codes in order, then the two Bluetooth steps.
+        </p>
+        <label
+          ><input type="checkbox" id="reset-ack" /> I want to replace this
+          scanner’s settings with the documented defaults.</label
+        ><br /><button id="reset" disabled>Start reset and BLE setup</button>
+      </details>
+      <details>
+        <summary>Optional sound settings</summary>
+        <p>
+          Keep sound enabled during initial setup if you use it to recognize
+          scanner feedback.
+        </p>
+        <button id="mute">Show sound off code</button
+        ><button id="sound">Show high volume code</button>
+      </details>
+    </section>
+    <section id="wizard" hidden aria-labelledby="step-title">
+      <p id="progress-label"></p>
+      <progress id="progress" value="0" max="1"></progress>
+      <h2 id="step-title" tabindex="-1"></h2>
+      <p id="instruction"></p>
+      <button id="reveal">Reveal this barcode</button>
+      <div id="barcode-box" hidden>
+        <img id="barcode" alt="" />
+        <p id="caption"></p>
+      </div>
+      <p id="source"></p>
+      <p id="image-error" class="warning" hidden>
+        Barcode image failed to load. Open the official manual using the source
+        link instead.
+      </p>
+      <button id="previous">Previous</button
+      ><button id="next" disabled>Scanned — next</button
+      ><button id="cancel">Hide codes / stop setup</button>
+    </section>
+    <section id="done" hidden>
+      <h2 id="done-title" tabindex="-1">Setup steps complete</h2>
+      <p id="done-message"></p>
+      <p id="ble-next">
+        Return to diagnostics and click Connect scanner. Use “All nearby BLE
+        devices” first. Keep the scanner awake while choosing it. Browser
+        discovery and received data will establish whether BLE setup worked.
+      </p>
+      <p id="ble-explanation">
+        Our connection uses BLE through the browser chooser, rather than
+        Bluetooth keyboard pairing in macOS. The manual’s HID keyboard and SPP
+        modes are separate options.
+      </p>
+      <p id="serial-next" hidden>
+        Return to the command lab, select USB serial, and choose the scanner’s
+        serial port. Match its baud rate and capture test scans before enabling
+        a decoder.
+      </p>
+      <a href="./index.html" id="finish">Return to diagnostics</a>
+    </section>
+    <section>
+      <h2>Settings over Bluetooth</h2>
+      <p>
+        The Android SDK defines framed commands for some settings. The game-facing library now supports tested BLE commands. The separate command lab supports
+        explicitly enabled SDK query, beep, settings and power-off experiments
+        over BLE or USB serial; it records write completion separately from
+        observed effects. Configuration codes provide the setup path before a
+        connection exists.
+      </p>
+      <details>
+        <summary>Sources and provenance</summary>
+        <p>
+          Images are freshly generated Code 128 renderings from documented command values; no vendor manual artwork is bundled. Reference: NT-1228BL PDF. Printed pages 2, 4, 10–11; PDF pages 7, 9, 15–16. The
+          cover reads V20.1.2; the file name includes V2.27.
+        </p>
+        <a href="./assets/netum-nt1228bl/sources.json"
+          >View command references, checksums and decoded payloads</a
+        >
+      </details>
+    </section>
+    <script type="module" src="./scanner-setup.js?rendering=programming-2"></script>
+  </body>
+</html>

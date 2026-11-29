@@ -1,0 +1,237 @@
+{
+  "retrieved": "2026-11-28",
+  "manualTitle": "NT-1228BL Manual",
+  "manualVersion": "V20.1.2 (cover); V2.27 (vendor filename)",
+  "manualSHA256": "7496721dec6c731377a1827e1ae4270904cf01195cf36fec7eca1fdee67b76a7",
+  "assets": [
+    {
+      "id": "bluetooth-transmission",
+      "label": "Working via Bluetooth",
+      "file": "bluetooth-transmission.png",
+      "source": "https://cdn.shopify.com/s/files/1/2144/8019/files/NT-1228BL_Full_Manual_V2.27.pdf?v=1644137515",
+      "pdfPage": 7,
+      "printedPage": 2,
+      "xref": 253,
+      "sha256": "f809454815b796c6e02ca552e5b9b6072094afbb144219ecd640263739316870",
+      "method": "Fresh Code 128 rendering; command bytes and source ReaderInit/FNC3 preserved",
+      "decodedPayloads": [
+        "%#IFSNO$4"
+      ],
+      "sourceImageSHA256": "28899d5029bc97e69e0cc1f1b2cc8756aa4213aed1d6395a8649d990e8abd7dd",
+      "sourceImageFile": "bluetooth-transmission.png",
+      "symbology": "Code 128 (]C0)",
+      "readerInit": false,
+      "verifiedReaderInit": false
+    },
+    {
+      "id": "ble-mode",
+      "label": "BLE Mode",
+      "file": "ble-mode.png",
+      "source": "https://cdn.shopify.com/s/files/1/2144/8019/files/NT-1228BL_Full_Manual_V2.27.pdf?v=1644137515",
+      "pdfPage": 9,
+      "printedPage": 4,
+      "xref": 267,
+      "sha256": "924ea25a6581df92a13eeb088cf4c3ad05536260ccb8b89adfc951785ddbe896",
+      "method": "Fresh Code 128 rendering; command bytes and source ReaderInit/FNC3 preserved",
+      "decodedPayloads": [
+        "AT+MODE=3"
+      ],
+      "sourceImageSHA256": "cd1ade3fdbbb48d13bda2fe36ad5f9fcf0aa0e7577327d4eda4dd1bcf3e6c062",
+      "sourceImageFile": "ble-mode.png",
+      "symbology": "Code 128 (]C0)",
+      "readerInit": false,
+      "verifiedReaderInit": false
+    },
+    {
+      "id": "reset-1",
+      "label": "Factory reset step 1",
+      "file": "reset-1.png",
+      "source": "https://cdn.shopify.com/s/files/1/2144/8019/files/NT-1228BL_Full_Manual_V2.27.pdf?v=1644137515",
+      "pdfPage": 15,
+      "printedPage": 10,
+      "xref": 338,
+      "sha256": "27e54eb3cbcdf7ff0530721ad6d33dbb734d38996411601b641d72e28cf8d746",
+      "method": "Fresh Code 128 rendering; command bytes and source ReaderInit/FNC3 preserved",
+      "decodedPayloads": [
+        "303FFF0"
+      ],
+      "sourceImageSHA256": "2241a72cfd084ab1aa053544109bad91a990511a8905ddb1b375479764fb1828",
+      "sourceImageFile": "reset-1.png",
+      "symbology": "Code 128 (]C0)",
+      "readerInit": true,
+      "verifiedReaderInit": true
+    },
+    {
+      "id": "reset-2",
+      "label": "Factory reset step 2",
+      "file": "reset-2.png",
+      "source": "https://cdn.shopify.com/s/files/1/2144/8019/files/NT-1228BL_Full_Manual_V2.27.pdf?v=1644137515",
+      "pdfPage": 15,
+      "printedPage": 10,
+      "xref": 339,
+      "sha256": "9b81ac789c22847dd52828068e83977396b74757fe8818f116111ae5b973b5f5",
+      "method": "Fresh Code 128 rendering; command bytes and source ReaderInit/FNC3 preserved",
+      "decodedPayloads": [
+        "3030010"
+      ],
+      "sourceImageSHA256": "f8aa117ea76b604b85dad2b5914fca566c509cdfe9e7796a3dd8c53bdd5430f3",
+      "sourceImageFile": "reset-2.jpeg",
+      "symbology": "Code 128 (]C0)",
+      "readerInit": true,
+      "verifiedReaderInit": true
+    },
+    {
+      "id": "reset-3",
+      "label": "Factory reset step 3",
+      "file": "reset-3.png",
+      "source": "https://cdn.shopify.com/s/files/1/2144/8019/files/NT-1228BL_Full_Manual_V2.27.pdf?v=1644137515",
+      "pdfPage": 16,
+      "printedPage": 11,
+      "xref": 353,
+      "sha256": "f5dc8661ddbe8d6b004aea68a7f6733de6a47fd3d5d89a596095e6c9fdd64c60",
+      "method": "Fresh Code 128 rendering; command bytes and source ReaderInit/FNC3 preserved",
+      "decodedPayloads": [
+        "2090107"
+      ],
+      "sourceImageSHA256": "784ea21e1e52bbf8a73db5258ba7ad8eae6c1995e6b1c0449ccb8c2043a289da",
+      "sourceImageFile": "reset-3.jpeg",
+      "symbology": "Code 128 (]C0)",
+      "readerInit": true,
+      "verifiedReaderInit": true
+    },
+    {
+      "id": "reset-4",
+      "label": "Factory reset step 4",
+      "file": "reset-4.png",
+      "source": "https://cdn.shopify.com/s/files/1/2144/8019/files/NT-1228BL_Full_Manual_V2.27.pdf?v=1644137515",
+      "pdfPage": 16,
+      "printedPage": 11,
+      "xref": 346,
+      "sha256": "8a7e7828ecc83f2087751815a71447fd600d7ed1cf6cb9df66c1c7f3b664fd5d",
+      "method": "Fresh Code 128 rendering; command bytes and source ReaderInit/FNC3 preserved",
+      "decodedPayloads": [
+        "%#IFSNO$B"
+      ],
+      "sourceImageSHA256": "115bf5bd6c51ca31df97fcd580239ad6677a0db636413823cf2af658ab639b71",
+      "sourceImageFile": "reset-4.png",
+      "symbology": "Code 128 (]C0)",
+      "readerInit": false,
+      "verifiedReaderInit": false
+    },
+    {
+      "id": "beep-off",
+      "label": "Beeper off",
+      "file": "beep-off.png",
+      "source": "https://cdn.shopify.com/s/files/1/2144/8019/files/NT-1228BL_Full_Manual_V2.27.pdf?v=1644137515",
+      "pdfPage": 15,
+      "printedPage": 10,
+      "xref": 340,
+      "sha256": "b5788cbad3bc9d87939ed2432c75dd40098bc8f7c83c9e27b4c00175e285e05e",
+      "method": "Fresh Code 128 rendering; command bytes and source ReaderInit/FNC3 preserved",
+      "decodedPayloads": [
+        "$BUZZ#0"
+      ],
+      "sourceImageSHA256": "69b6ee1f16197030741bd060a636f5749282e4d6468469e40802c1a9b17db0c9",
+      "sourceImageFile": "beep-off.png",
+      "symbology": "Code 128 (]C0)",
+      "readerInit": false,
+      "verifiedReaderInit": false
+    },
+    {
+      "id": "beep-high",
+      "label": "Beeper high volume",
+      "file": "beep-high.png",
+      "source": "https://cdn.shopify.com/s/files/1/2144/8019/files/NT-1228BL_Full_Manual_V2.27.pdf?v=1644137515",
+      "pdfPage": 15,
+      "printedPage": 10,
+      "xref": 341,
+      "sha256": "adaff92559c7547b610e39acfe80d7efd86d00f36963cc688ec2f42b91119f41",
+      "method": "Fresh Code 128 rendering; command bytes and source ReaderInit/FNC3 preserved",
+      "decodedPayloads": [
+        "$BUZZ#1"
+      ],
+      "sourceImageSHA256": "7f0623810f3b70fc2be34455ea0e8f3f680262d03d8a6de89976423785c7f6ce",
+      "sourceImageFile": "beep-high.png",
+      "symbology": "Code 128 (]C0)",
+      "readerInit": false,
+      "verifiedReaderInit": false
+    },
+    {
+      "id": "usb-virtual-com",
+      "label": "USB Cable as Virtual COM",
+      "file": "usb-virtual-com.png",
+      "source": "https://cdn.shopify.com/s/files/1/2144/8019/files/NT-1228BL_Full_Manual_V2.27.pdf?v=1644137515",
+      "pdfPage": 7,
+      "printedPage": 2,
+      "xref": 255,
+      "sha256": "d913d2458f3a09783b8150c4539920ac1a8a5adc3eafe729f76650f93500872b",
+      "method": "Fresh Code 128 rendering; command bytes and source ReaderInit/FNC3 preserved",
+      "decodedPayloads": [
+        "%#IFSNO$3"
+      ],
+      "sourceImageSHA256": "1d25ba8da8f46642cfa229d1d459672a0f3030495e15e799f1d00612986c1034",
+      "sourceImageFile": "usb-virtual-com.png",
+      "symbology": "Code 128 (]C0)",
+      "readerInit": false,
+      "verifiedReaderInit": false
+    },
+    {
+      "id": "scan-trigger",
+      "label": "Manual trigger mode",
+      "file": "scan-trigger.png",
+      "source": "https://cdn.shopify.com/s/files/1/2144/8019/files/NT-1228BL_Full_Manual_V2.27.pdf?v=1644137515",
+      "pdfPage": 10,
+      "printedPage": 5,
+      "xref": 273,
+      "sha256": "3e3c3eab5aeb35ce1cb9bf47e1cef56f183eb4a05c52ebf03e70dd8e14b327b7",
+      "method": "Fresh Code 128 rendering; command bytes and source ReaderInit/FNC3 preserved",
+      "decodedPayloads": [
+        "2050200"
+      ],
+      "sourceImageSHA256": "c0858a34e40083f568b89d59edc811b186ae04e818fd387bc056f18c884fed6d",
+      "sourceImageFile": "scan-trigger.png",
+      "symbology": "Code 128 (]C0)",
+      "readerInit": true,
+      "verifiedReaderInit": true
+    },
+    {
+      "id": "scan-auto",
+      "label": "Auto-sense mode",
+      "file": "scan-auto.png",
+      "source": "https://cdn.shopify.com/s/files/1/2144/8019/files/NT-1228BL_Full_Manual_V2.27.pdf?v=1644137515",
+      "pdfPage": 10,
+      "printedPage": 5,
+      "xref": 274,
+      "sha256": "84352b95ef281fd0d0d6ad73b846e0aa29c388a05fe1330dbbaf87833e8eb7cf",
+      "method": "Fresh Code 128 rendering; command bytes and source ReaderInit/FNC3 preserved",
+      "decodedPayloads": [
+        "2050209"
+      ],
+      "sourceImageSHA256": "b5a657bce863306a9789a6bcba2f87bdeeb74c1cd82d4e75ee03133ed31e0461",
+      "sourceImageFile": "scan-auto.png",
+      "symbology": "Code 128 (]C0)",
+      "readerInit": true,
+      "verifiedReaderInit": true
+    },
+    {
+      "id": "scan-continuous",
+      "label": "Continuous mode",
+      "file": "scan-continuous.png",
+      "source": "https://cdn.shopify.com/s/files/1/2144/8019/files/NT-1228BL_Full_Manual_V2.27.pdf?v=1644137515",
+      "pdfPage": 10,
+      "printedPage": 5,
+      "xref": 275,
+      "sha256": "c8b05c25d12a5e312d9584efaf27ac6f508a36acfdad3eeb97dc9cb71dcee671",
+      "method": "Fresh Code 128 rendering; command bytes and source ReaderInit/FNC3 preserved",
+      "decodedPayloads": [
+        "2050204"
+      ],
+      "sourceImageSHA256": "431111bb4d37a753f1ad54def89bdab9f58a9f7a45cee4d5b24d19b45dc22c94",
+      "sourceImageFile": "scan-continuous.png",
+      "symbology": "Code 128 (]C0)",
+      "readerInit": true,
+      "verifiedReaderInit": true
+    }
+  ],
+  "rendering": "Generated from functional values and reference reader-programming flags; no vendor image copies"
+}

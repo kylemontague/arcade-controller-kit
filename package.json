@@ -1,0 +1,45 @@
+{
+  "name": "arcade-controller-kit",
+  "version": "0.10.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "description": "Reusable browser controller adapters, input profiles, setup UI and game-facing events.",
+  "exports": {
+    ".": {
+      "types": "./sdk/index.d.ts",
+      "import": "./sdk/index.js"
+    },
+    "./setup": {
+      "types": "./setup.d.ts",
+      "import": "./setup.js"
+    },
+    "./onboarding": {
+      "types": "./onboarding.d.ts",
+      "import": "./onboarding.js"
+    }
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "types": "./sdk/index.d.ts",
+  "license": "Apache-2.0",
+  "files": [
+    "sdk/",
+    "*.js",
+    "*.d.ts",
+    "*.html",
+    "assets/",
+    "vendor/",
+    "docs/",
+    "examples/",
+    "LICENSE",
+    "NOTICE",
+    "THIRD_PARTY_NOTICES.md",
+    "README.md",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md"
+  ]
+}

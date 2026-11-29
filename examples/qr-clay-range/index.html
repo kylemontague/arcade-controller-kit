@@ -1,0 +1,317 @@
+<!doctype html><!-- SPDX-License-Identifier: Apache-2.0 -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="A playable barcode scanner and foot pedal example built with Arcade Controller Kit."
+    />
+    <title>QR Clay Range · Controller Kit</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./index.html" aria-label="QR Clay Range home"
+        ><svg viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M3 12V3h9M20 3h9v9M29 20v9h-9M12 29H3v-9" />
+          <circle cx="16" cy="16" r="5" /></svg
+        ><span>QR Clay Range<small>A CONTROLLER KIT EXAMPLE</small></span></a
+      >
+      <div class="connection">
+        <span id="device-label">No controller connected</span
+        ><span id="battery-label">Battery —</span>
+      </div>
+      <button id="setup-scanner" class="primary" hidden>
+        Set up real scanner
+      </button>
+      <button id="sound-toggle" class="quiet" aria-pressed="true">
+        Sound on
+      </button>
+      <button id="help-open" class="quiet">How to play</button>
+    </header>
+    <main>
+      <section class="round-strip" aria-label="Round and ammunition">
+        <span id="round-label">ROUND 01</span>
+        <div class="ammo-display">
+          <span>AMMO <strong id="ammo">15 / 15</strong></span
+          ><span id="ammo-bars" aria-hidden="true"></span>
+        </div>
+        <span id="session-score">0 PTS</span>
+      </section>
+      <section class="scoreboard" aria-label="Scoreboard">
+        <div><span>Launched</span><strong id="launched">0</strong></div>
+        <div><span>Hits</span><strong id="hits">0</strong></div>
+        <div><span>Escaped</span><strong id="escaped">0</strong></div>
+        <div><span>Attempts</span><strong id="attempts">—</strong></div>
+        <div><span>Target rate</span><strong id="target-rate">—</strong></div>
+        <div><span>Hits / attempts</span><strong id="accuracy">—</strong></div>
+      </section>
+      <section
+        id="range"
+        class="range"
+        tabindex="0"
+        aria-label="Clay range. Press Space to launch a target."
+      >
+        <div class="sky-grain" aria-hidden="true"></div>
+        <div class="range-label" aria-hidden="true">
+          THE OPEN RANGE<span>FIVE CLAYS. MAKE EACH SHOT COUNT.</span>
+        </div>
+        <svg
+          class="landscape"
+          viewBox="0 0 1440 360"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path
+            fill="#243f36"
+            d="M0 230 180 100 340 210 560 90 800 220 1080 130 1440 245V360H0Z"
+          />
+          <path fill="#1b342d" d="M0 280Q280 140 650 290T1440 240V360H0Z" />
+          <path fill="#142a25" d="M0 315Q500 250 940 320T1440 290V360H0Z" />
+        </svg>
+        <div class="horizon" aria-hidden="true"></div>
+        <div id="target-layer"></div>
+        <div id="effects" aria-hidden="true"></div>
+        <div id="toast" class="toast" role="status" aria-live="polite"></div>
+        <div id="intro" class="overlay">
+          <div class="start-card">
+            <span class="eyebrow">A LITTLE AIM. A LITTLE TIMING.</span>
+            <h1>Pull.<br />Scan. <em>Hit.</em></h1>
+            <p>
+              Launch a QR clay with Space or your pedal.<br />Scan it before it
+              recedes into the horizon.
+            </p>
+            <div class="settings">
+              <label
+                >Controller<select id="controller">
+                  <option value="scanner" selected>BLE scanner + Space</option>
+                  <option value="demo">
+                    Mouse demo · no scanner connection
+                  </option>
+                  <option value="pedal">BLE scanner + pedal</option>
+                </select></label
+              ><label
+                >Flight<select id="flight">
+                  <option value="slow">Gentle launch</option>
+                  <option value="steady" selected>Quick launch</option>
+                  <option value="brisk">Fast launch</option>
+                  <option value="stationary">Stationary · 20 seconds</option>
+                </select></label
+              >
+              <label
+                >Time before cutoff<select id="cutoff">
+                  <option value="4000">4 seconds</option>
+                  <option value="6000" selected>6 seconds</option>
+                  <option value="8000">8 seconds</option>
+                </select></label
+              >
+              <label
+                >Session<select id="game-mode">
+                  <option value="rounds">Rounds · 5 clays</option>
+                  <option value="practice">Practice · unlimited</option>
+                </select></label
+              >
+              <label
+                >Ammunition<select id="difficulty">
+                  <option value="15">Easy · 15 shots</option>
+                  <option value="10">Standard · 10 shots</option>
+                  <option value="5">Expert · 5 shots</option>
+                </select></label
+              >
+            </div>
+            <label class="quiet-option"
+              ><input type="checkbox" id="quiet-scanner" checked /> Quiet
+              scanner during play; beep before rounds</label
+            >
+            <button id="start" class="primary">
+              Connect scanner and play <span aria-hidden="true">＋</span>
+            </button>
+            <p class="small" id="start-note">
+              Connect your scanner in this page, even if it is already paired
+              with your Mac. Setup checks the scanner before play.
+            </p>
+            <p id="start-error" class="error" role="alert"></p>
+          </div>
+        </div>
+        <div id="setup-panel" class="overlay" hidden>
+          <div id="setup" class="setup-card"></div>
+        </div>
+        <div id="pause-panel" class="overlay" hidden>
+          <div class="pause-card">
+            <span class="eyebrow">TAKE YOUR TIME</span>
+            <h2 id="pause-title">Range paused</h2>
+            <p id="pause-copy">
+              Your clays will wait. Resume when you’re ready.
+            </p>
+            <button id="resume" class="primary">Resume range</button
+            ><button id="leave-paused" class="quiet">Leave range</button>
+          </div>
+        </div>
+        <div id="round-panel" class="overlay" hidden>
+          <div class="round-card">
+            <span class="eyebrow">THE CLAY RANGE</span>
+            <h2 id="round-title">Round 1</h2>
+            <p id="round-copy"></p>
+            <div id="round-stats" class="round-stats" hidden></div>
+            <p id="previous-rounds" class="small"></p>
+            <button id="next-round" class="primary" hidden>
+              Next round · reload
+            </button>
+            <button id="retry-cue" class="primary" hidden>
+              Retry scanner cue
+            </button>
+            <button id="continue-round" class="quiet" hidden>
+              Continue without quiet scanner
+            </button>
+            <button id="leave-summary" class="quiet">Leave range</button>
+          </div>
+        </div>
+        <div class="launcher" aria-hidden="true"><span>PULL</span><i></i></div>
+        <div class="empty-hint" id="empty-hint" hidden>
+          <span class="launch-symbol">＋</span>
+          <p id="empty-title">Call pull. Make it count.</p>
+          <small id="empty-copy">Five clays. Fifteen shots.</small>
+        </div>
+        <div class="range-bottom">
+          <span id="flight-label">QUICK LAUNCH · 6s CUTOFF</span
+          ><span id="scan-status" role="status" aria-live="polite"
+            >Waiting for a barcode</span
+          ><span id="active-label">0 clays in flight</span>
+        </div>
+      </section>
+      <footer class="controls">
+        <div class="instruction">
+          <kbd>SPACE</kbd>
+          <p id="control-hint">
+            Space or pedal calls pull.<small id="mode-hint"
+              >Or use a foot pedal with a Bluetooth scanner.</small
+            >
+          </p>
+        </div>
+        <div class="actions">
+          <button id="launch" class="primary" disabled>
+            Pull <span aria-hidden="true">＋</span></button
+          ><button id="pause" class="quiet" disabled>Pause</button
+          ><button id="reset" class="quiet" disabled>Restart practice</button
+          ><button id="end" class="quiet" disabled>Leave range</button>
+        </div>
+      </footer>
+    </main>
+    <dialog id="help">
+      <div class="help-head">
+        <span class="eyebrow">QUICK FIELD GUIDE</span
+        ><button id="help-close" aria-label="Close help" class="quiet">
+          Close
+        </button>
+      </div>
+      <h2>Pull. Aim. Shatter.</h2>
+      <p>
+        Space, Pull or a pedal press launches a clay from the near launcher into
+        the distance. The orange disc keeps its upright QR large throughout the
+        flight, then disappears at the horizon cutoff. It is no longer a target
+        once the QR disappears.
+      </p>
+      <h3>Five clays per round</h3>
+      <p>
+        Easy gives 15 shots, Standard 10 and Expert 5. Each observed reading
+        start spends one shot, including attempts without a decode. Each hit is
+        100 points. Launch at your own pace, up to five clays. The round ends
+        after all five settle, or after ammunition and pending shots are spent.
+        Next round reloads; there is no mid-round refill.
+      </p>
+      <h3>Unlimited practice</h3>
+      <p>
+        Practice has unlimited ammunition and launches (up to 12 active). Choose
+        Stationary for a readability check, or a moving flight to practise
+        aiming. Launch speed changes the initial movement, independently of the
+        4, 6 or 8 second cutoff window; stationary targets last 20 seconds.
+      </p>
+      <h3>Simpler QR codes</h3>
+      <p>
+        Each target encodes only a short token. The game keeps score and round
+        details separately. Standard Version 1 codes have 21 by 21 modules with
+        medium error correction and four-module quiet zones. Smaller codes still
+        become harder to read at a distance.
+      </p>
+      <h3>Sounds and handset cues</h3>
+      <p>
+        The page synthesizes shots on reading starts and cracking shards on
+        hits. Sound on/off controls webpage audio. Quiet scanner mode sends the
+        SDK mute command after a three-beep first-round cue and two-beep
+        following-round cues. It briefly selects low volume for those cues. Mute
+        was transmitted in an earlier capture, but silence and cue behaviour
+        still need checking on your handset; writes cannot confirm an audible
+        effect.
+      </p>
+      <p>
+        The scanner may stay muted after leaving. While connected, pause and use
+        Restore scanner sound below to select medium volume. It does not restore
+        an unknown previous setting. No power-off is sent.
+      </p>
+      <button id="restore-sound" class="quiet">
+        Restore scanner sound · medium
+      </button>
+      <p id="scanner-sound" class="small">Scanner sound not configured</p>
+      <h3>Hardware and simulation</h3>
+      <p>
+        Choose BLE scanner + Space or BLE scanner + pedal for a physical
+        scanner. Mouse demo creates a simulated controller and receives no
+        physical scanner input. Pairing a scanner with the Mac alone does not
+        connect it to this page.
+      </p>
+      <p>
+        Use desktop Chrome or Edge over localhost/HTTPS. Disconnect the scanner
+        in other diagnostic tabs. Setup requests held mode and verifies
+        reading-start events. Pedal defaults are B on press and V on release,
+        configured in ElfKey. Demo clicks simulate starts and decodes through
+        the SDK; empty sky simulates an unsuccessful attempt.
+      </p>
+      <h3>What counts as a shot</h3>
+      <p>
+        A scan-start is a reading-cycle observation, not a verified physical
+        button edge in every mode. The game uses the SDK's three-second
+        association window. A decoded active target scores once when the latest
+        reading start has an unspent funded shot. This game policy allows rapid
+        retries after a miss even when the SDK cannot uniquely associate
+        overlapping attempts. It does not claim a precise physical shot-to-scan
+        match. Timed-out or cancelled attempts still spend ammunition. The final
+        funded shot may still hit after the counter reaches zero. Late,
+        duplicate and unfunded decodes cannot score. Keep held/manual mode for
+        these rules.
+      </p>
+      <p>
+        Expired clays are missed opportunities, not hardware-confirmed missed
+        shots. Pause freezes flight time and cancels pending associations
+        without refunding ammunition. An active QR alone without an associated
+        start does not score in this game.
+      </p>
+      <h3>Developer example</h3>
+      <pre>
+session.on('pedalchange', event =&gt; {
+  if (event.pressed &amp;&amp; event.ready &amp;&amp; !event.reset) launchClay();
+});
+const attempts = createScanAttempts(session, { timeoutMs: 3000 });
+attempts.on('start', ({ id }) =&gt; spendShot(id));
+attempts.on('result', result =&gt; resolveFundedShot(result));
+session.on('scan', scan =&gt; resolveLatestFundedShot(scan));</pre>
+      <p>
+        <a href="../../docs/SCAN_EVENTS.md" target="_blank" rel="noopener"
+          >SDK event guide</a
+        >
+        ·
+        <a href="./README.md" target="_blank" rel="noopener"
+          >Example source guide</a
+        >
+        ·
+        <a href="../../onboarding.html" target="_blank" rel="noopener"
+          >Controller setup</a
+        >
+      </p>
+      <button id="export" class="quiet">Export session test report</button>
+      <p id="firmware-label" class="small">Firmware: not read yet.</p>
+    </dialog>
+    <script type="module" src="./game.js"></script>
+  </body>
+</html>

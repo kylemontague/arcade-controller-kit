@@ -1,0 +1,33 @@
+{
+  "vendorApplicability": "https://support.netum.net/hc/en-us/articles/51810189406363-How-to-set-trigger-reading-event-M-212-Type",
+  "parameterReference": "https://cf2.scandocs.net/m5/en/module-system-settings.html#id16",
+  "scope": "Shared module-212 settings; NT-1228BL listed by vendor applicability article. BLE forwarding and physical acceptance unverified. Event-only; no GPIO changes.",
+  "method": "Fresh renderings from decoded functional values, not vendor image copies",
+  "assets": [
+    {
+      "mode": "disable",
+      "payload": "3030A30",
+      "symbology": "Code 128 (]C0)",
+      "file": "disable.png",
+      "sha256": "5519cd864bcb7938497a63c8ccc6994af882dd08f64fea1741dd39cd45f00386",
+      "referenceSHA256": "7d93c5a9898ec8f4f5c803f0022c62b5960699b47b6ca0b8b6078411125b6159",
+      "referenceImage": "https://cf2.scandocs.net/_shared/_images/module-212/3030A30.png",
+      "readerInit": true,
+      "method": "Fresh Code 128 rendering; command bytes and source ReaderInit/FNC3 preserved",
+      "verifiedReaderInit": true
+    },
+    {
+      "mode": "enable",
+      "payload": "3030A31",
+      "symbology": "Code 128 (]C0)",
+      "file": "enable.png",
+      "sha256": "ec5aa9f12eff40713a64e099f6bd8d8e892935b54066f6a8c8c334e2f90fae30",
+      "referenceSHA256": "4b4e1bba9f87a85b2854841af44b82cd00bf4d656d9baa5401f45627c27e6b71",
+      "referenceImage": "https://cf2.scandocs.net/_shared/_images/module-212/3030A31.png",
+      "readerInit": true,
+      "method": "Fresh Code 128 rendering; command bytes and source ReaderInit/FNC3 preserved",
+      "verifiedReaderInit": true
+    }
+  ],
+  "rendering": "Generated from functional values and reference reader-programming flags; no vendor image copies"
+}

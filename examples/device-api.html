@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Game-facing scanner API test</title
+  ><link rel="icon" href="data:," /><style>
+    body {
+      font: 16px system-ui;
+      max-width: 900px;
+      margin: auto;
+      padding: 24px;
+      background: #10151e;
+      color: #e5edf7;
+    }
+    section {
+      padding: 20px;
+      background: #192231;
+      border-radius: 12px;
+      margin: 20px 0;
+    }
+    button,
+    select,
+    input {
+      font: inherit;
+      padding: 10px;
+      margin: 5px;
+      background: #101923;
+      color: inherit;
+      border: 1px solid #52637a;
+      border-radius: 6px;
+    }
+    a {
+      color: #9ed6ff;
+    }
+    p {
+      line-height: 1.5;
+    }
+    pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      max-height: 330px;
+      overflow: auto;
+    }
+    button {
+      cursor: pointer;
+    }
+    button:disabled {
+      opacity: 0.5;
+    }
+    .qr-card {
+      background: white;
+      color: #111;
+      padding: 24px;
+      margin: 16px auto;
+      text-align: center;
+      border-radius: 8px;
+      max-width: 440px;
+    }
+    #test-code {
+      display: block;
+      width: 100%;
+      max-width: 360px;
+      height: auto;
+      margin: auto;
+      image-rendering: pixelated;
+    }
+    #test-value {
+      overflow-wrap: anywhere;
+    }
+    .summary {
+      border: 1px solid #52637a;
+      padding: 12px;
+      border-radius: 8px;
+    }
+  </style>
+  <h1>Game-facing scanner API test</h1>
+  <p>
+    This page uses the library’s named methods, rather than the research sender.
+    Disconnect the scanner in other pages first. Connecting starts
+    battery/firmware reads and five-minute battery updates. No settings change
+    until you press a command button.
+  </p>
+  <a href="../index.html">Diagnostics</a>
+  ·
+  <a href="../device-lab.html">Research command lab</a>
+  <section>
+    <label
+      >Discovery
+      <select id="discovery">
+        <option value="fff0">Advertises FFF0</option>
+        <option value="all">Show all devices (fallback)</option>
+      </select></label
+    ><button id="connect">Connect scanner</button
+    ><button id="disconnect">Disconnect</button>
+    <button id="resume" disabled>Resume scanning</button>
+    <p id="status" role="status">Disconnected</p>
+    <p id="battery">Battery: unknown</p>
+    <p id="firmware">Firmware: unknown</p>
+    <button data-command="refresh">Refresh battery</button>
+  </section>
+  <section>
+    <h2>Five-minute scan test</h2>
+    <p>
+      Scan these ordinary QR codes repeatedly while battery updates run. They
+      are test data, not scanner settings. Try Short A, Short B, then Long;
+      repeat a few times.
+    </p>
+    <label
+      >Show test barcode
+      <select id="test-choice">
+        <option value="CKTEST:ONE">Short A</option>
+        <option value="CKTEST:TWO">Short B</option>
+        <option value="CKTEST:ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789">
+          Long ASCII
+        </option>
+      </select></label
+    >
+    <div class="qr-card">
+      <img id="test-code" alt="Ordinary test QR code" />
+      <p id="test-value"></p>
+    </div>
+    <p>
+      Keep this page open and your computer awake for 6–7 minutes. Keep scanning
+      periodically so the scanner does not go idle. For hands-free scanning, you
+      can explicitly choose Continuous under Commands and click Set scan mode;
+      restore Held afterward if desired.
+    </p>
+    <p>
+      Avoid Refresh battery during this test: a manual refresh restarts the
+      five-minute interval. Wait for the automatic update below, then export the
+      report.
+    </p>
+    <div class="summary" aria-live="polite" aria-atomic="true">
+      <p id="test-progress">Connect the scanner to begin.</p>
+      <p id="test-timing">Elapsed: 0:00 · automatic battery updates: 0</p>
+      <p id="test-scans">Scans: A 0 · B 0 · Long 0 · Other 0</p>
+      <p id="test-last">Last scan: none</p>
+    </div>
+    <button id="export-scan">Export API test report</button>
+  </section>
+  <section>
+    <h2>Commands</h2>
+    <button data-command="beep">Beep</button
+    ><label
+      >Volume
+      <select id="volume">
+        <option>low</option>
+        <option selected>medium</option>
+        <option>high</option>
+      </select></label
+    ><button data-command="volume">Set volume</button
+    ><label
+      >Scan mode
+      <select id="mode">
+        <option>held</option>
+        <option>continuous</option>
+        <option>pulse</option>
+        <option>host</option>
+      </select></label
+    ><button data-command="mode">Set scan mode</button
+    ><label
+      >Temporary scan duration
+      <input id="seconds" type="number" min="1" max="7" value="3" />
+      seconds</label
+    ><button data-command="trigger">Start temporary scan</button
+    ><button data-command="sleep">Read sleep setting</button
+    ><button data-command="module">Read module identity</button
+    ><button data-command="power">Power off scanner</button>
+    <p>
+      Volume and scan mode are requested settings; the library does not claim
+      readback of their effective state. Power-off is explicit. Automatic sleep
+      changes and mute remain research-only.
+    </p>
+  </section>
+  <section>
+    <h2>Scans and library events</h2>
+    <p>
+      Scan ordinary test barcodes while battery updates run. Device replies
+      should appear as response events, never as gameplay scans.
+    </p>
+    <button id="export">Export API test report</button>
+    <pre id="log"></pre>
+  </section>
+  <script type="module" src="./device-api.js?scan-polling=2"></script>
+</html>

@@ -1,0 +1,256 @@
+{
+  "lab": "0.7",
+  "firmwareReported": "jam01NT_RFSBTWDI32himgA_C212",
+  "transport": "ble",
+  "serialBaudRate": 19200,
+  "records": [
+    {
+      "time": "2026-11-28T20:44:31.513Z",
+      "type": "STATUS",
+      "connected": false,
+      "reason": "choosing-device",
+      "discovery": "fff0"
+    },
+    {
+      "time": "2026-11-28T20:44:35.853Z",
+      "type": "INVENTORY",
+      "inventory": [
+        {
+          "service": "0000180a-0000-1000-8000-00805f9b34fb",
+          "characteristic": "00002a24-0000-1000-8000-00805f9b34fb",
+          "properties": [
+            "read"
+          ]
+        },
+        {
+          "service": "0000180a-0000-1000-8000-00805f9b34fb",
+          "characteristic": "00002a27-0000-1000-8000-00805f9b34fb",
+          "properties": [
+            "read"
+          ]
+        },
+        {
+          "service": "0000180a-0000-1000-8000-00805f9b34fb",
+          "characteristic": "00002a28-0000-1000-8000-00805f9b34fb",
+          "properties": [
+            "read"
+          ]
+        },
+        {
+          "service": "0000180a-0000-1000-8000-00805f9b34fb",
+          "characteristic": "00002a29-0000-1000-8000-00805f9b34fb",
+          "properties": [
+            "read"
+          ]
+        },
+        {
+          "service": "0000fff0-0000-1000-8000-00805f9b34fb",
+          "characteristic": "0000fff1-0000-1000-8000-00805f9b34fb",
+          "properties": [
+            "notify"
+          ]
+        },
+        {
+          "service": "0000fff0-0000-1000-8000-00805f9b34fb",
+          "characteristic": "0000fff2-0000-1000-8000-00805f9b34fb",
+          "properties": [
+            "write",
+            "writeWithoutResponse"
+          ]
+        }
+      ]
+    },
+    {
+      "time": "2026-11-28T20:44:35.853Z",
+      "type": "STATUS",
+      "connected": true,
+      "receiving": true,
+      "name": "NT barcode scanner",
+      "reason": "receiving"
+    },
+    {
+      "time": "2026-11-28T20:44:50.837Z",
+      "type": "TEST_REQUEST",
+      "command": "sleepSetting",
+      "parameters": {
+        "level": 1,
+        "seconds": 1
+      },
+      "transport": "ble",
+      "transaction": 1
+    },
+    {
+      "time": "2026-11-28T20:44:50.837Z",
+      "type": "TX_ATTEMPT",
+      "command": "sleepSetting",
+      "transport": "ble",
+      "effectConfirmed": false,
+      "transaction": 1,
+      "hex": "02 0a 0a 24 52 46 23 53 54 fa 7d 03"
+    },
+    {
+      "time": "2026-11-28T20:44:50.884Z",
+      "type": "TX_RESULT",
+      "command": "sleepSetting",
+      "status": "transport-written",
+      "effectConfirmed": false,
+      "transport": "ble",
+      "transaction": 1,
+      "hex": "02 0a 0a 24 52 46 23 53 54 fa 7d 03"
+    },
+    {
+      "time": 1795898690886,
+      "type": "RX",
+      "text": "Sleeptime=3min\r",
+      "characteristic": "0000fff1-0000-1000-8000-00805f9b34fb",
+      "transaction": 1,
+      "classification": "unclassified-response-or-scan",
+      "hex": "53 6c 65 65 70 74 69 6d 65 3d 33 6d 69 6e 0d"
+    },
+    {
+      "time": "2026-11-28T20:44:58.128Z",
+      "type": "USER_OBSERVATION",
+      "result": "response-received",
+      "transaction": 1,
+      "command": "sleepSetting"
+    },
+    {
+      "time": "2026-11-28T20:45:06.378Z",
+      "type": "TEST_REQUEST",
+      "command": "module",
+      "parameters": {
+        "level": 1,
+        "seconds": 1
+      },
+      "transport": "ble",
+      "transaction": 2
+    },
+    {
+      "time": "2026-11-28T20:45:06.379Z",
+      "type": "TX_ATTEMPT",
+      "command": "module",
+      "transport": "ble",
+      "effectConfirmed": false,
+      "transaction": 2,
+      "hex": "02 0e 0a 25 4d 4f 44 55 4c 45 53 4e 23 f0 29 03"
+    },
+    {
+      "time": "2026-11-28T20:45:06.410Z",
+      "type": "TX_RESULT",
+      "command": "module",
+      "status": "transport-written",
+      "effectConfirmed": false,
+      "transport": "ble",
+      "transaction": 2,
+      "hex": "02 0e 0a 25 4d 4f 44 55 4c 45 53 4e 23 f0 29 03"
+    },
+    {
+      "time": 1795898706412,
+      "type": "RX",
+      "text": "NT212X\r",
+      "characteristic": "0000fff1-0000-1000-8000-00805f9b34fb",
+      "transaction": 2,
+      "classification": "unclassified-response-or-scan",
+      "hex": "4e 54 32 31 32 58 0d"
+    },
+    {
+      "time": "2026-11-28T20:45:12.836Z",
+      "type": "USER_OBSERVATION",
+      "result": "response-received",
+      "transaction": 2,
+      "command": "module"
+    },
+    {
+      "time": "2026-11-28T20:45:39.870Z",
+      "type": "TEST_REQUEST",
+      "command": "module",
+      "parameters": {
+        "level": 1,
+        "seconds": 1
+      },
+      "transport": "ble",
+      "transaction": 3
+    },
+    {
+      "time": "2026-11-28T20:45:39.870Z",
+      "type": "TX_ATTEMPT",
+      "command": "module",
+      "transport": "ble",
+      "effectConfirmed": false,
+      "transaction": 3,
+      "hex": "02 0e 0a 25 4d 4f 44 55 4c 45 53 4e 23 f0 29 03"
+    },
+    {
+      "time": "2026-11-28T20:45:39.893Z",
+      "type": "TX_RESULT",
+      "command": "module",
+      "status": "transport-written",
+      "effectConfirmed": false,
+      "transport": "ble",
+      "transaction": 3,
+      "hex": "02 0e 0a 25 4d 4f 44 55 4c 45 53 4e 23 f0 29 03"
+    },
+    {
+      "time": 1795898739894,
+      "type": "RX",
+      "text": "NT212X\r",
+      "characteristic": "0000fff1-0000-1000-8000-00805f9b34fb",
+      "transaction": 3,
+      "classification": "unclassified-response-or-scan",
+      "hex": "4e 54 32 31 32 58 0d"
+    },
+    {
+      "time": "2026-11-28T20:45:45.086Z",
+      "type": "USER_OBSERVATION",
+      "result": "response-received",
+      "transaction": 3,
+      "command": "module"
+    },
+    {
+      "time": "2026-11-28T20:46:06.953Z",
+      "type": "TEST_REQUEST",
+      "command": "triggerScan",
+      "parameters": {
+        "level": 1,
+        "seconds": 3
+      },
+      "transport": "ble",
+      "transaction": 4
+    },
+    {
+      "time": "2026-11-28T20:46:06.953Z",
+      "type": "TX_ATTEMPT",
+      "command": "triggerScan",
+      "transport": "ble",
+      "effectConfirmed": false,
+      "transaction": 4,
+      "hex": "02 0e 0a 25 53 43 41 4e 54 4d 23 33 23 f1 10 03"
+    },
+    {
+      "time": "2026-11-28T20:46:06.983Z",
+      "type": "TX_RESULT",
+      "command": "triggerScan",
+      "status": "transport-written",
+      "effectConfirmed": false,
+      "transport": "ble",
+      "transaction": 4,
+      "hex": "02 0e 0a 25 53 43 41 4e 54 4d 23 33 23 f1 10 03"
+    },
+    {
+      "time": 1795898766986,
+      "type": "RX",
+      "text": "\u000e\u000b",
+      "characteristic": "0000fff1-0000-1000-8000-00805f9b34fb",
+      "transaction": 4,
+      "classification": "unclassified-response-or-scan",
+      "hex": "0e 0b"
+    },
+    {
+      "time": "2026-11-28T20:46:15.736Z",
+      "type": "USER_OBSERVATION",
+      "result": "setting-effect-observed",
+      "transaction": 4,
+      "command": "triggerScan"
+    }
+  ]
+}

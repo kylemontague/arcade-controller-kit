@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Scanner trigger-event test</title>
+    <link rel="icon" href="data:," />
+    <style>
+      body {
+        font: 16px system-ui;
+        max-width: 920px;
+        margin: auto;
+        padding: 24px;
+        background: #10151e;
+        color: #e5edf7;
+      }
+      section {
+        padding: 22px;
+        background: #192231;
+        border-radius: 12px;
+        margin: 18px 0;
+      }
+      button,
+      select,
+      input,
+      textarea {
+        font: inherit;
+        padding: 10px;
+        margin: 5px;
+        background: #101923;
+        color: inherit;
+        border: 1px solid #52637a;
+        border-radius: 6px;
+      }
+      button {
+        cursor: pointer;
+      }
+      button:disabled {
+        opacity: 0.5;
+      }
+      a {
+        color: #9ed6ff;
+      }
+      p {
+        line-height: 1.5;
+      }
+      .toolbar {
+        position: sticky;
+        top: 0;
+        background: #10151e;
+        padding: 8px;
+        z-index: 2;
+        border-bottom: 1px solid #52637a;
+      }
+      .warning {
+        color: #f3ca86;
+      }
+      .codebox {
+        background: white;
+        color: black;
+        padding: 24px;
+        margin: 16px auto;
+        text-align: center;
+        max-width: 700px;
+      }
+      .codebox img {
+        max-width: 100%;
+        height: auto;
+      }
+      #cue {
+        font-size: 24px;
+        font-weight: 650;
+      }
+      #timer {
+        font-size: 32px;
+      }
+      pre {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        max-height: 320px;
+        overflow: auto;
+      }
+      textarea {
+        display: block;
+        width: 90%;
+      }
+      [hidden] {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Scanner trigger-event test</h1>
+    <p class="warning">
+      Updated setup codes: ReaderInit/FNC3 programming flag is now preserved.
+      Please repeat the comparison from the beginning; the previous generated
+      codes could be read as ordinary data.
+    </p>
+    <p>
+      Compare raw BLE data before and after enabling the documented reading
+      event. Disconnect the scanner in other tabs first. There is no battery
+      polling, command sender, barcode decoder or pedal listener here.
+      Connecting only subscribes to FFF1 notifications.
+    </p>
+    <div class="toolbar">
+      <button id="export">Export trigger test log</button
+      ><button id="disconnect">Disconnect</button
+      ><span id="status" role="status">Disconnected</span>
+    </div>
+    <section>
+      <h2>1. Connect</h2>
+      <label
+        >Discovery
+        <select id="discovery">
+          <option value="fff0">Advertises FFF0</option>
+          <option value="all">Show all devices (fallback)</option>
+        </select></label
+      ><button id="connect">Connect scanner</button>
+      <p>
+        Use the same NT-1228BL. The guided steps will select manual trigger mode
+        and establish event reporting off before the comparison. Configuration
+        changes happen only when you physically scan a displayed setting
+        barcode. They may persist.
+      </p>
+      <details>
+        <summary>Settings and evidence</summary>
+        <p>
+          NETUM’s
+          <a
+            href="https://support.netum.net/hc/en-us/articles/51810189406363-How-to-set-trigger-reading-event-M-212-Type"
+            target="_blank"
+            rel="noopener"
+            >M-212 event article</a
+          >
+          lists NT-1228BL. The
+          <a
+            href="https://cf2.scandocs.net/m5/en/module-system-settings.html#id16"
+            target="_blank"
+            rel="noopener"
+            >shared module-212 parameter reference</a
+          >
+          supplies Event enable 3030A31 and Disable 3030A30. We decoded
+          reference barcodes and generated fresh Code 128 images. These settings
+          request event reporting only; GPIO is not enabled. Physical acceptance
+          and BLE forwarding remain the subject of this test.
+        </p>
+      </details>
+    </section>
+    <section>
+      <h2>2. Guided comparison</h2>
+      <p id="step-number"></p>
+      <h3 id="step-title"></h3>
+      <p id="instruction"></p>
+      <p id="cue" aria-live="polite"></p>
+      <p id="timer"></p>
+      <div id="codebox" class="codebox" hidden>
+        <img id="code" alt="" />
+        <p id="value"></p>
+      </div>
+      <button id="reveal">Reveal setting barcode</button
+      ><button id="scanned" hidden>I scanned this setting — continue</button
+      ><button id="start">Start timed capture</button
+      ><button id="stop" hidden>Stop this capture</button
+      ><button id="next">Next step</button
+      ><button id="skip">Skip this step</button>
+      <button id="retry-cleanup" hidden>Repeat Disable and verification</button>
+      <p id="cleanup" class="warning" hidden>
+        Reading-event reporting may still be enabled. Finish the Disable
+        reporting step before leaving. Disconnecting does not restore the
+        setting.
+      </p>
+      <p id="phase-summary" role="status"></p>
+      <label
+        >Optional observation / actual number of trigger pulls<textarea
+          id="note"
+          rows="2"
+          placeholder="For example: five taps; held for five seconds; no light on release"
+        ></textarea></label
+      ><button id="save-note">Record observation</button>
+    </section>
+    <section>
+      <h2>3. Raw capture</h2>
+      <p>
+        Zero received packets during an unsuccessful pull is a valid result.
+        Packet counts are not trigger counts. Unknown binary bytes are
+        preserved, including control characters; we do not yet label them
+        press/release events. The documented module event pattern 05 F6 00 00 02
+        FF 03 is a reference only, not a transmitted command.
+      </p>
+      <p id="counts">0 packets · 0 bytes</p>
+      <details>
+        <summary>GATT inventory</summary>
+        <pre id="inventory"></pre>
+      </details>
+      <pre id="log"></pre>
+    </section>
+    <script type="module" src="./trigger-test.js?programming=3"></script>
+  </body>
+</html>

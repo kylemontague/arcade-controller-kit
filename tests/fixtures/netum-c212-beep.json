@@ -1,0 +1,10 @@
+{
+  "provenance": "User-provided scanner-command-lab.json, 28 November 2026",
+  "reportSHA256": "458758679c4b0708870d50229b5f4300521dc1ecead55d8fc281d378256dc3c5",
+  "firmwareReported": "jam01NT_RFSBTWDI32himgA_C212",
+  "transport": "ble",
+  "command": "$BUZZ#B1",
+  "txHex": "02 0c 0a 24 42 55 5a 5a 23 42 31 f5 fa 03",
+  "rxHex": "02 0c 0a 24 42 55 5a 5a 23 42 31 f5 fa 03",
+  "beepHeardReported": true
+}

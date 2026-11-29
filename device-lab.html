@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Scanner command lab</title>
+    <link rel="icon" href="data:," />
+    <style>
+      body {
+        max-width: 950px;
+        margin: auto;
+        padding: 24px;
+        background: #10151e;
+        color: #e5edf7;
+        font: 16px system-ui;
+      }
+      section {
+        background: #192231;
+        border: 1px solid #344257;
+        border-radius: 12px;
+        padding: 22px;
+        margin: 18px 0;
+      }
+      p {
+        line-height: 1.5;
+        color: #b4c2d4;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+        background: #101923;
+        border: 1px solid #52637a;
+        border-radius: 6px;
+        color: inherit;
+        padding: 10px;
+        margin: 5px;
+      }
+      button {
+        cursor: pointer;
+      }
+      button:disabled {
+        opacity: 0.5;
+      }
+      label {
+        display: block;
+      }
+      a {
+        color: #9ed6ff;
+      }
+      pre {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        max-height: 330px;
+        overflow: auto;
+      }
+      .warning {
+        color: #f3ca86;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Scanner command lab</h1>
+    <a href="./index.html">Diagnostics</a> · <a href="./examples/device-api.html">Game-facing API test</a>
+    <p>
+      Hardware research for NT-1228BL. Disconnect the scanner in other tabs
+      before connecting here. The normal gameplay feedback API remains
+      hardware-unverified.
+    </p>
+    <section>
+      <h2>1. Connect</h2>
+      <label
+        >Transport
+        <select id="transport">
+          <option value="ble">Bluetooth BLE · FFF0 filter</option>
+          <option value="serial">USB virtual COM / serial</option>
+        </select></label
+      ><label
+        >Serial baud rate <input id="baud" type="number" min="1" value="19200"
+      /></label>
+      <p>
+        19200 is a starting value from the module reset documentation, not a
+        verified USB serial setting. Match the scanner's serial configuration.
+        USB keyboard mode does not expose a serial port.
+      </p>
+      <a
+        href="./scanner-setup.html?transport=serial"
+        target="_blank"
+        rel="noopener"
+        >USB virtual COM setup code</a
+      ><br /><button id="connect">Connect</button
+      ><button id="disconnect">Disconnect</button>
+      <p id="status" role="status">Disconnected</p>
+      <pre id="inventory"></pre>
+    </section>
+    <section>
+      <h2>2. Test a documented command</h2>
+      <label
+        >Command
+        <select id="command"></select
+      ></label>
+      <p id="command-note"></p>
+      <p>
+        To change audible volume, send Low, Medium or High beeper volume, then
+        send Custom beep to hear it. The volume setting itself need not make a
+        sound. Changing the SDK’s 0–26 argument produced no noticeable
+        difference in the reported test.
+      </p>
+      <label
+        >Experimental beep argument (0–26; effect unverified)
+        <input id="level" type="number" min="0" max="26" value="1" /></label
+      ><label
+        >Software scan duration (1–7 seconds)
+        <input id="seconds" type="number" min="1" max="7" value="1" /></label
+      ><label
+        ><input id="setting-ack" type="checkbox" /> I intend to change this
+        setting or power off the scanner</label
+      >
+      <p>
+        These commands come from the supplied SDK. Queries still require a write
+        to request their response. Firmware and battery replies, beeper volume
+        changes, scan-mode effects and explicit power-off have been captured or
+        reported on the tested BLE unit. Other settings still need testing.
+      </p>
+      <label
+        ><input id="allow" type="checkbox" /> Enable one explicit SDK-documented
+        command on the connected scanner</label
+      ><button id="beep" disabled>Send selected command once</button>
+      <p class="warning">
+        Only clicking Send transmits the selected frame. Write completion does
+        not prove the effect. Setting/power commands require the second
+        acknowledgement. Power-off should be tested last. Unknown light commands
+        and factory reset are not offered.
+      </p>
+      <label
+        >Observed result
+        <select id="observation">
+          <option value="not-tested">Not tested</option>
+          <option value="response-received">Response received</option>
+          <option value="setting-effect-observed">
+            Setting effect observed
+          </option>
+          <option value="device-powered-off">
+            Device physically powered off
+          </option>
+          <option value="no-obvious-effect">No obvious effect</option>
+          <option value="beep-heard">Beep heard</option>
+          <option value="no-beep">No beep heard</option>
+          <option value="other">Other / unclear</option>
+        </select></label
+      ><button id="record">Record observation</button>
+    </section>
+    <section>
+      <h2>Scan-mode support</h2>
+      <p>
+        The SDK defines held, continuous, pulse and host mode setters. Its
+        module query identifies hardware, not the current scan mode; no
+        supported scan-mode getter has been established. The manual’s auto-sense
+        barcode is a separate engine setting, so its digits are not sent as a
+        guessed wireless command.
+      </p>
+      <a href="./scanner-setup.html?modes=1" target="_blank" rel="noopener"
+        >Open manual trigger / auto-sense / continuous setup codes</a
+      >
+      <p>
+        Software trigger starts one temporary scan attempt for the chosen
+        duration; it does not change the ongoing mode.
+      </p>
+    </section>
+    <section>
+      <h2>Packet and command log</h2>
+      <button id="export">Export lab report</button>
+      <pre id="log"></pre>
+    </section>
+    <script type="module" src="./device-lab.js"></script>
+  </body>
+</html>

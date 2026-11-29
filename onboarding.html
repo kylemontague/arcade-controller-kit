@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Controller onboarding</title>
+    <link rel="icon" href="data:," />
+    <style>
+      body {
+        max-width: 850px;
+        margin: auto;
+        padding: 24px;
+        background: #10151e;
+        color: #e5edf7;
+        font: 16px system-ui;
+      }
+      a {
+        color: #9ed6ff;
+      }
+      p {
+        line-height: 1.5;
+        color: #b4c2d4;
+      }
+      button,
+      select,
+      input {
+        font: inherit;
+        background: #253c55;
+        border: 1px solid #52637a;
+        border-radius: 7px;
+        padding: 12px;
+        color: inherit;
+        margin: 6px;
+      }
+      button {
+        cursor: pointer;
+      }
+      button:disabled {
+        opacity: 0.5;
+      }
+      section {
+        padding: 24px;
+        background: #192231;
+        border: 1px solid #344257;
+        border-radius: 12px;
+        margin: 24px 0;
+      }
+      label {
+        display: block;
+        margin: 12px 0;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      pre {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      :focus-visible {
+        outline: 3px solid #9de6bc;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Controller onboarding</h1>
+    <p>
+      A game can launch this same setup component and receive the live
+      controller session when it finishes.
+    </p>
+    <a href="./multiplayer.html">Advanced diagnostics</a>
+    <div id="launch">
+      <label
+        >Players
+        <select id="players">
+          <option value="1">One</option>
+          <option value="2">Two</option>
+        </select></label
+      ><label
+        >Devices
+        <select id="mode">
+          <option value="hardware">Physical scanner and pedal</option>
+          <option value="serial">Physical USB serial scanner and pedal</option>
+          <option value="simulation">Simulation</option>
+        </select></label
+      ><label
+        >Scanner input
+        <select id="scanner-input">
+          <option value="decoded-only">Decoded barcodes only</option>
+          <option value="manual-attempts">
+            Manual scan attempts and barcodes
+          </option>
+        </select></label
+      ><label
+        >Setup experience<select id="verification-style">
+          <option value="tutorial">Target tutorial</option>
+          <option value="diagnostic">Detailed diagnostic check</option>
+        </select></label
+      >
+      <label
+        ><input type="checkbox" id="remember" checked /> Remember controllers on
+        this browser</label
+      >
+      <button id="forget">Forget remembered controllers</button>
+      <p id="memory-status" role="status"></p>
+      <label
+        ><input id="cr" type="checkbox" /> Use CR framing observed on our tested
+        NETUM firmware</label
+      ><label
+        >USB serial baud rate
+        <input id="baud" type="number" min="1" value="19200"
+      /></label>
+      <p>
+        For serial, match the scanner setting; the suggested module value is not
+        yet verified for USB. CR framing is verified on BLE only; capture USB
+        output in the lab first.
+      </p>
+      <p>
+        Pedal A must send B/V; pedal B must send N/M. Configure those in ElfKey
+        first. This setup checks input and pairing; it does not program pedal
+        firmware.
+      </p>
+      <button id="start">Set up controllers</button>
+    </div>
+    <div id="setup"></div>
+    <p id="result" role="status"></p>
+    <button id="quit" hidden>Disconnect controllers</button>
+    <script type="module" src="./onboarding-demo.js"></script>
+  </body>
+</html>
