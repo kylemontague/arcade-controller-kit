@@ -1,0 +1,19 @@
+.DS_Store
+node_modules/
+coverage/
+.playwright-mcp/
+*.log
+*.tgz
+*.zip
+.env
+.env.*
+!.env.example
+# Keep test fixtures tracked; local exported reports belong outside the source tree.
+reports/
+*-report*.json
+scanner-command-lab*.json
+controller-api-test*.json
+trigger-event-test*.json
+
+# Generated GitHub Pages distribution
+_site/

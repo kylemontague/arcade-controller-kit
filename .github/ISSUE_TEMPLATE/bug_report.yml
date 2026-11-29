@@ -1,0 +1,22 @@
+name: Bug report
+description: Report a reproducible SDK, setup or example problem.
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Include reproduction steps, expected behavior and actual behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment and input mode
+      description: Kit version, browser/OS, physical or simulated, device model/firmware, BLE/serial/keyboard, and selected game input mode.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Logs or screenshots
+      description: Remove personal barcode values, device identifiers and other sensitive details before sharing.

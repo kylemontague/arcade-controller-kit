@@ -6,6 +6,20 @@ A JavaScript SDK for browser games played with barcode scanners, foot pedals and
 
 The project includes a reusable SDK, optional guided setup, diagnostic tools and **QR Clay Range**, a playable example. It is ready to try in new games; hardware support is deliberately limited to the evidence described below. It has not been published to npm.
 
+## Play online with GitHub Pages
+
+The game and setup tools can run directly on GitHub Pages; players do not need a local server. This repository includes a tested-file staging script and a deployment workflow. After uploading, open **Settings → Pages → Build and deployment → Source → GitHub Actions**, then run **Deploy demos to GitHub Pages** from the Actions tab (or push to `main`).
+
+GitHub shows the deployed site address in Pages settings. Append `examples/qr-clay-range/` to that address to open the game. For example, the URL pattern is:
+
+```text
+https://YOUR-ACCOUNT.github.io/YOUR-REPOSITORY/examples/qr-clay-range/
+```
+
+Replace both placeholders with your actual repository details; this is not a live demo link yet. Use **Mouse demo** without hardware, or connect the BLE scanner inside the hosted page. GitHub Pages serves the static files over HTTPS; physical BLE still requires a compatible desktop browser and a player-approved connection. Localhost permissions and saved profiles do not carry over to the hosted origin.
+
+See [GitHub Pages setup](docs/GITHUB_SETUP.md#enable-the-hosted-demo) for deployment details. The localhost links below are specifically for local development.
+
 ## Try it locally
 
 Download or clone this repository, open a terminal in its root, and run:

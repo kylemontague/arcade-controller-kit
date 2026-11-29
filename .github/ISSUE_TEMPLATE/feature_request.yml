@@ -1,0 +1,15 @@
+name: Feature request
+description: Suggest an improvement to the kit or examples.
+body:
+  - type: textarea
+    id: usecase
+    attributes:
+      label: What would you like to build?
+      description: Describe the use case and the behavior that would help.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Device and API context
+      description: Is this device support, setup, normalized input, or an example-game change? Include relevant hardware evidence where available.

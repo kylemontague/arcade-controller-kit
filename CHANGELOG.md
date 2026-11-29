@@ -2,6 +2,8 @@
 
 ## 0.10.0
 
+- Added GitHub Pages demo staging/deployment and hosted-versus-local README instructions.
+
 - Prepared GitHub source distribution: refreshed README, first-game integration and repository setup guides, CI tests, issue/PR templates and repository metadata files.
 
 - Corrected Clay Range input-mode confusion: physical BLE input is the default; mouse simulation is explicitly labelled, offers a real-scanner setup button, and reports hardware connection separately.
